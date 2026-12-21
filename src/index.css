@@ -1,0 +1,241 @@
+
+/* =========================================
+   تحميل خط Tajawal محليًا
+   يعمل دون الحاجة إلى اتصال بالإنترنت
+========================================= */
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("./assets/fonts/Tajawal-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("./assets/fonts/Tajawal-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("./assets/fonts/Tajawal-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+
+/* =========================================
+   1. متغيرات الألوان المركزية (Design Tokens)
+========================================= */
+
+:root {
+  /* الألوان الرئيسية للنظام */
+  --color-primary: #2563EB;
+  --color-secondary: #3B82F6;
+
+  /* ألوان الخلفيات والنصوص */
+  --color-background: #F8FAFC;
+  --color-text: #0F172A;
+    /* ألوان الأسطح والحدود */
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F1F5F9;
+  --color-border: #E2E8F0;
+
+  /* ألوان النصوص الثانوية */
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+
+  /* ألوان الحالات */
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+
+    /* =========================================
+     متغيرات الخطوط وأحجام النصوص
+  ========================================= */
+
+  /* نوع الخط الأساسي */
+  /* الخط الرسمي المعتمد للنظام */
+--font-family-base: "Tajawal", sans-serif;
+
+  /* أحجام النصوص */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+
+  /* أوزان الخطوط */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+
+  /* =========================================
+     1. المسافات (Spacing Tokens)
+  ========================================= */
+
+  /* مسافات موحدة بين العناصر */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* =========================================
+     2. الأبعاد (Dimensions Tokens)
+  ========================================= */
+
+  /* ارتفاعات الحقول والأزرار */
+  --height-input-sm: 32px;
+  --height-input-md: 40px;
+  --height-input-lg: 48px;
+
+  --height-button-sm: 32px;
+  --height-button-md: 40px;
+  --height-button-lg: 48px;
+
+  /* أبعاد العناصر العامة */
+  --sidebar-width: 250px;
+  --topbar-height: 64px;
+  --content-max-width: 1600px;
+
+  /* =========================================
+     3. انحناءات الحواف (Border Radius)
+  ========================================= */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* =========================================
+     4. الظلال (Shadows)
+  ========================================= */
+
+  /* ظلال خفيفة للحقول والبطاقات والنوافذ */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 20px rgba(15, 23, 42, 0.10);
+
+  /* =========================================
+     5. اتجاه وتخطيط الواجهة (Direction)
+  ========================================= */
+
+  /* اتجاه الواجهة الافتراضي، ويمكن تغييره لاحقًا للإنجليزية */
+  --direction: rtl;
+  --text-align-start: right;
+  --text-align-end: left;
+
+
+  /* =========================================
+   8. طبقات الواجهة والظلال
+========================================= */
+
+/* ترتيب ظهور العناصر فوق بعضها */
+--z-base: 1;
+--z-dropdown: 100;
+--z-sticky: 200;
+--z-overlay: 300;
+--z-modal: 400;
+--z-tooltip: 500;
+
+/* ظلال محسّنة لعناصر الواجهة */
+--shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+--shadow-dropdown: 0 8px 24px rgba(15, 23, 42, 0.10);
+--shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.16);
+
+
+
+/* =========================================
+   تحسين التفاعل وإمكانية الوصول
+========================================= */
+
+/* إظهار مؤشر واضح عند التنقل بلوحة المفاتيح */
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* احترام إعدادات تقليل الحركة في النظام */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+}
+
+/* =========================================
+   2. إعدادات أساسية لجميع عناصر النظام
+========================================= */
+
+/* توحيد طريقة حساب عرض وارتفاع العناصر */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* إزالة الهوامش الافتراضية */
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+/* الحد الأدنى لعرض نافذة النظام */
+/* =========================================
+   الإعدادات العامة لمظهر التطبيق
+========================================= */
+
+body {
+  min-width: 320px;
+
+  /* الخط الرسمي المعتمد */
+  font-family: var(--font-family-base);
+
+  /* ألوان النظام الأساسية */
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  /* إعدادات قراءة النصوص */
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.6;
+
+  /* تحسين عرض الخطوط */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* توحيد الخط داخل عناصر الإدخال والأزرار */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* إزالة التنسيق الافتراضي للأزرار */
+button {
+  cursor: pointer;
+}

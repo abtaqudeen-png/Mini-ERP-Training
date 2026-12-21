@@ -1,0 +1,37 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- خلفية الشعار -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#EFF6FF"/>
+
+  <!-- ورقة الفاتورة -->
+  <path
+    d="M39 25H76L94 43V96C94 100.4 90.4 104 86 104H39C34.6 104 31 100.4 31 96V33C31 28.6 34.6 25 39 25Z"
+    fill="white"
+    stroke="#2563EB"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+
+  <!-- زاوية الورقة المطوية -->
+  <path d="M76 25V39C76 41.2 77.8 43 80 43H94"
+    stroke="#2563EB"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+
+  <!-- خطوط الفاتورة -->
+  <path d="M44 53H68M44 65H61"
+    stroke="#94A3B8"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+
+  <!-- علامة الاعتماد -->
+  <circle cx="77" cy="81" r="19" fill="#2563EB"/>
+  <path d="M68 81L74 87L86 74"
+    stroke="white"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
