@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# نظام إدارة الفواتير — Mini-ERP-Training
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+تطبيق سطح مكتب لإدارة الفواتير، بواجهة عربية RTL وهوية زرقاء مؤسسية،
+مبني بـ React وTypeScript وVite وAnt Design 6، ومجهز للعمل دون إنترنت
+داخل غلاف Tauri على Windows في مرحلة لاحقة.
 
-Currently, two official plugins are available:
+## الحالة الحالية
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- مكتبة مكونات مشتركة موحدة: 14 مكونًا فوق Ant Design 6.
+- اللغة العربية الرسمية `arEG` واتجاه RTL وخط Tajawal المحلي.
+- هيكل تطبيق عام: قائمة جانبية وشريط علوي ومنطقة محتوى.
+- نظام مسارات React Router بتحميل كسول للصفحات ومعالجة أخطاء وحالات تحميل.
+- اختبارات Vitest وReact Testing Library وقصص Storybook للمكونات.
 
-## React Compiler
+الشاشات التجارية (فواتير، عملاء، منتجات) لم تُبنَ بعد؛ تُبنى في المراحل
+التالية فوق هذا الأساس.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## الأوامر
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+pnpm install          # تثبيت الحزم
+pnpm dev              # تشغيل التطوير
+pnpm test:run         # تشغيل الاختبارات
+pnpm exec tsc -b      # فحص الأنواع
+pnpm build            # بناء الإنتاج
+pnpm storybook        # تشغيل Storybook
+pnpm build-storybook  # بناء Storybook
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## التوثيق
+
+- `docs/app-architecture.md` — معمارية التطبيق والمسارات والهيكل وTauri.
+- `docs/ui-components.md` — توثيق المكونات المشتركة.
+- `docs/performance.md` — معايير أداء الواجهات.
+- `docs/shared-components-completion-report.md` — تقرير إكمال المكونات المشتركة.
+- `docs/app-foundation-report.md` — تقرير تهيئة أساس التطبيق.

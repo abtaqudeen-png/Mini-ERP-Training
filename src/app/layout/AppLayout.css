@@ -1,0 +1,70 @@
+/* الهيكل العام للتطبيق: قائمة جانبية وشريط علوي ومنطقة محتوى */
+/* الأبعاد والألوان من متغيرات الهوية في index.css */
+
+.app-shell {
+  min-height: 100dvh;
+  background: var(--color-background);
+}
+
+/* القائمة الجانبية بالهوية الزرقاء الداكنة */
+.app-sider {
+  background: #0b2a5b !important;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  min-height: var(--topbar-height);
+  padding: var(--spacing-3) var(--spacing-4);
+  color: #ffffff;
+}
+
+.app-brand-name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.app-menu {
+  background: transparent !important;
+  border-inline-end: none !important;
+  font-family: var(--font-family-base);
+}
+
+/* الشريط العلوي */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  height: var(--topbar-height);
+  padding-inline: var(--spacing-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  line-height: normal;
+}
+
+.app-header-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+/* منطقة محتوى الصفحات */
+.app-content {
+  padding: var(--spacing-6);
+  background: var(--color-background);
+}
+
+.app-content-inner {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+/* النوافذ الأضيق من الحد الأدنى المستهدف لسطح المكتب (1024px):
+   تنطوي القائمة تلقائيًا عبر breakpoint في AppLayout، ويقل حشو المحتوى */
+@media (max-width: 1023px) {
+  .app-content {
+    padding: var(--spacing-4);
+  }
+}
