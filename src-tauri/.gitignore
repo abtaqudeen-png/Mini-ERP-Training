@@ -1,0 +1,5 @@
+# مخرجات بناء Rust
+/target/
+
+# مخططات يولدها Tauri أثناء البناء
+/gen/schemas/

@@ -7,6 +7,15 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [react()],
 
+  // لا تمسح الطرفية حتى تظهر أخطاء Rust أثناء تطوير Tauri
+  clearScreen: false,
+
+  // منفذ ثابت يطابق devUrl في إعدادات Tauri
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+
   // إعدادات تقسيم ملفات التطبيق عند بناء نسخة الإنتاج
   build: {
     rolldownOptions: {
