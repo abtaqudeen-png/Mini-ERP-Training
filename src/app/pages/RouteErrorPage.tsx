@@ -23,7 +23,7 @@ function RouteErrorPage() {
         <AppButton type="primary" onClick={() => window.location.reload()}>
           إعادة المحاولة
         </AppButton>
-        <AppButton onClick={() => navigate('/')}>العودة إلى الرئيسية</AppButton>
+        <AppButton onClick={() => navigate('/')}>العودة إلى لوحة التحكم</AppButton>
       </div>
     </AppCard>
   )

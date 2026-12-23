@@ -1,0 +1,157 @@
+/* إدارة العملاء CUSTOMERS-001 */
+/* الألوان والمسافات والخط من متغيرات الهوية في index.css */
+
+.customers-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-5);
+}
+
+.customers-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+.customers-title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.customers-subtitle {
+  margin: var(--spacing-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.customers-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* شريط البحث والفلترة */
+.customers-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+.customers-search {
+  flex: 1;
+  min-width: 260px;
+}
+
+.customers-filter {
+  min-width: 170px;
+}
+
+.customers-search label,
+.customers-filter label {
+  display: block;
+  margin-bottom: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.customers-filter .ant-select {
+  width: 100%;
+}
+
+/* خلايا الجدول */
+.customer-name-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.customer-name-cell strong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.customer-name-cell span {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.customer-ltr {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  unicode-bidi: embed;
+}
+
+.customer-actions {
+  display: inline-flex;
+  gap: var(--spacing-1);
+}
+
+.customers-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  min-height: 280px;
+  color: var(--color-text-secondary);
+}
+
+.customers-loading p {
+  margin: 0;
+}
+
+/* نموذج العميل */
+.customer-form-error {
+  margin-bottom: var(--spacing-4);
+}
+
+.customer-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-4);
+}
+
+/* تفاصيل العميل */
+.customer-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-4);
+  margin: 0;
+}
+
+.customer-details dt {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.customer-details dd {
+  margin: var(--spacing-1) 0 0;
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.customer-details-wide {
+  grid-column: 1 / -1;
+}
+
+.customer-details-ltr {
+  text-align: right;
+  unicode-bidi: embed;
+}
+
+.customers-screen-id {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--color-text-muted);
+}

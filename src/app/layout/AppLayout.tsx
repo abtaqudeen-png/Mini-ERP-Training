@@ -2,7 +2,16 @@
 // جميع الشاشات المستقبلية تُعرض داخل منطقة المحتوى عبر Outlet
 import { useState } from 'react'
 import { Button, Layout, Menu } from 'antd'
-import { HomeOutlined, MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons'
+import {
+  DashboardOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  AppstoreOutlined,
+  FileTextOutlined,
+  OrderedListOutlined,
+  SettingOutlined,
+  TeamOutlined,
+} from '@ant-design/icons'
 import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router'
 
 import logo from '../../assets/logo.svg'
@@ -16,8 +25,33 @@ const { Header, Sider, Content } = Layout
 const navItems = [
   {
     key: '/',
-    icon: <HomeOutlined />,
-    label: 'الرئيسية',
+    icon: <DashboardOutlined />,
+    label: 'لوحة التحكم',
+  },
+  {
+    key: '/customers',
+    icon: <TeamOutlined />,
+    label: 'العملاء',
+  },
+  {
+    key: '/products',
+    icon: <AppstoreOutlined />,
+    label: 'المنتجات',
+  },
+  {
+    key: '/sales-invoice',
+    icon: <FileTextOutlined />,
+    label: 'فاتورة مبيعات',
+  },
+  {
+    key: '/invoices',
+    icon: <OrderedListOutlined />,
+    label: 'قائمة الفواتير',
+  },
+  {
+    key: '/settings',
+    icon: <SettingOutlined />,
+    label: 'الإعدادات',
   },
 ]
 
@@ -66,6 +100,7 @@ function AppLayout() {
             onClick={() => setCollapsed(!collapsed)}
           />
           <span className="app-header-title">نظام إدارة الفواتير</span>
+        <span className="app-demo-badge">بيانات تجريبية</span>
         </Header>
 
         <Content className="app-content">

@@ -68,3 +68,12 @@
     padding: var(--spacing-4);
   }
 }
+
+.app-demo-badge {
+  margin-inline-start: var(--spacing-3);
+  padding: 2px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}

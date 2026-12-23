@@ -1,0 +1,262 @@
+/* فاتورة المبيعات SALES-INVOICE-001 */
+/* الألوان والمسافات والخط من متغيرات الهوية في index.css */
+
+.sales-invoice-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.sales-invoice-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.sales-invoice-title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.sales-invoice-subtitle {
+  margin: var(--spacing-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.sales-invoice-status {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.sales-invoice-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.sales-invoice-card .ant-card-body {
+  padding: var(--spacing-4);
+}
+
+.sales-invoice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-3) var(--spacing-4);
+}
+
+.sales-invoice-grid label,
+.sales-invoice-notes,
+.sales-invoice-payment label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.sales-invoice-notes {
+  margin-top: var(--spacing-3);
+}
+
+.sales-invoice-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.sales-invoice-type small {
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-secondary);
+}
+
+.sales-invoice-errors {
+  margin: 0;
+  padding-inline-start: var(--spacing-5);
+}
+
+.sales-invoice-bottom {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.sales-invoice-totals {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.sales-invoice-totals > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  font-size: var(--font-size-sm);
+}
+
+.sales-invoice-totals dt {
+  color: var(--color-text-secondary);
+}
+
+.sales-invoice-totals dd {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.sales-invoice-net {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-2);
+  font-size: var(--font-size-md);
+}
+
+.sales-invoice-net dd {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.sales-invoice-payment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.sales-invoice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  justify-content: flex-end;
+}
+
+/* معاينة الفاتورة والطباعة */
+.invoice-preview-toolbar {
+  margin-bottom: var(--spacing-3);
+}
+
+.invoice-print-area {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-5);
+  background: #fff;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.invoice-print-receipt-80 {
+  max-width: 80mm;
+  margin-inline: auto;
+  padding: var(--spacing-3);
+  font-size: var(--font-size-xs);
+}
+
+.invoice-preview-seller {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+
+.invoice-preview-title {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-size-lg);
+}
+
+.invoice-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-4);
+  font-size: var(--font-size-sm);
+}
+
+.invoice-print-receipt-80 .invoice-preview-meta {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.invoice-preview-lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.invoice-preview-lines th,
+.invoice-preview-lines td {
+  border: 1px solid #d9d9d9;
+  padding: var(--spacing-1) var(--spacing-2);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.invoice-print-receipt-80 .invoice-preview-lines th,
+.invoice-print-receipt-80 .invoice-preview-lines td {
+  white-space: normal;
+  padding: 2px;
+}
+
+.invoice-preview-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+}
+
+.invoice-preview-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  text-align: center;
+}
+
+.invoice-qr-pattern {
+  width: 120px;
+  height: 120px;
+}
+
+.invoice-preview-qr p {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-error);
+}
+
+/* طباعة النظام: منطقة المعاينة فقط */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .invoice-print-area,
+  .invoice-print-area * {
+    visibility: visible;
+  }
+
+  .invoice-print-area {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    border: none;
+  }
+
+  .invoice-print-a4 {
+    width: 100%;
+  }
+
+  .invoice-print-receipt-80 {
+    width: 80mm;
+  }
+}

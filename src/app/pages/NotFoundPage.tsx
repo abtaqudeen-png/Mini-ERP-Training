@@ -13,7 +13,7 @@ function NotFoundPage() {
       <AppEmpty description="الصفحة المطلوبة غير موجودة" />
       <div style={{ marginTop: 16, textAlign: 'center' }}>
         <AppButton type="primary" onClick={() => navigate('/')}>
-          العودة إلى الرئيسية
+          العودة إلى لوحة التحكم
         </AppButton>
       </div>
     </AppCard>

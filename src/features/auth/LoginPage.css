@@ -1,0 +1,99 @@
+/* شاشة تسجيل الدخول LOGIN-001 */
+/* الألوان والمسافات والخط من متغيرات الهوية في index.css */
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--spacing-4) var(--spacing-6);
+  /* خلفية زرقاء مؤسسية هادئة من درجات الهوية المعتمدة */
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(59, 130, 246, 0.18),
+      transparent 55%
+    ),
+    linear-gradient(160deg, #0b2a5b 0%, #123a75 55%, #1d4ed8 130%);
+}
+
+.login-card {
+  width: min(440px, 100%);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+}
+
+.login-card .ant-card-body {
+  padding: var(--spacing-6) var(--spacing-8);
+}
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-5);
+  text-align: center;
+}
+
+.login-logo {
+  display: block;
+}
+
+.login-title {
+  margin: var(--spacing-2) 0 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.login-subtitle {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* مسافة موحدة بين حقول النموذج تناسب الحد الأدنى 1024×640
+   حتى في حالتي الخطأ والتحميل */
+.login-card .ant-form-item {
+  margin-bottom: var(--spacing-4);
+}
+
+.login-error {
+  margin-bottom: var(--spacing-4);
+}
+
+.login-submit {
+  margin-top: var(--spacing-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.login-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.login-screen-id {
+  margin: var(--spacing-4) 0 0;
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* نوافذ أضيق من الحد الأدنى المستهدف (1024×640): حشو أقل دون كسر */
+@media (max-width: 560px) {
+  .login-page {
+    padding: var(--spacing-4);
+  }
+
+  .login-card .ant-card-body {
+    padding: var(--spacing-6) var(--spacing-5);
+  }
+}
